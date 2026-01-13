@@ -1,0 +1,9 @@
+{
+  "name": "HiSee",
+  "description": "The Ultimate Social Media Experience",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Prevent Caching -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <title>HiSee Pro</title>
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HiSee">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,800;1,900&family=Noto+Kufi+Arabic:wght@300;400;600;800;900&family=Righteous&family=Grand+Hotel&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #0a0c10;
+            --hisee-red: #f43f5e;
+            --hisee-yellow: #facc15;
+            --hisee-white: #ffffff;
+            --hisee-emerald: #10b981;
+        }
+        body { 
+            font-family: 'Noto Kufi Arabic', 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-main);
+            color: #f8fafc;
+            margin: 0; padding: 0;
+            overflow: hidden; height: 100vh; width: 100vw;
+            user-select: none;
+            overscroll-behavior-y: none;
+        }
+        
+        .hs-logo-3d {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Righteous', sans-serif; 
+            font-weight: 900;
+            transform: perspective(800px) rotateY(-15deg) rotateX(10deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .hs-logo-3d:hover {
+            transform: perspective(800px) rotateY(0deg) rotateX(0deg) scale(1.1);
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.6));
+        }
+
+        .hs-monogram-s {
+            font-family: 'Grand Hotel', cursive; 
+            font-size: 1.6em; 
+            line-height: 0.85; 
+            font-weight: 400;
+            background: linear-gradient(165deg, #10b981 0%, #047857 20%, #ffffff 25%, #ffffff 32%, #fbbf24 38%, #b45309 60%, #f43f5e 80%, #881337 100%);
+            background-size: 100% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 2;
+            transform: translateY(-2%);
+            text-shadow: 1px 1px 0px #064e3b, 2px 2px 0px #064e3b, 3px 3px 0px #92400e, 4px 4px 0px #92400e, 5px 5px 0px #881337, 6px 6px 0px #4c0519, 15px 15px 30px rgba(0,0,0,0.8);
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.7));
+        }
+
+        .hs-monogram-bar {
+            position: absolute;
+            top: 24%; bottom: 24%;
+            width: 0.16em; 
+            border-radius: 999px; 
+            background: linear-gradient(165deg, #10b981 0%, #047857 20%, #ffffff 25%, #ffffff 32%, #fbbf24 40%, #f43f5e 100%);
+            box-shadow: inset 1px 1px 3px rgba(255,255,255,1), inset -1px -1px 3px rgba(0,0,0,0.5), 1px 1px 0px #064e3b, 2px 2px 0px #064e3b, 3px 3px 0px #92400e, 4px 4px 0px #881337, 10px 10px 20px rgba(0,0,0,0.6);
+        }
+
+        .hs-monogram-bar.left { left: 18%; z-index: 1; filter: brightness(0.85); }
+        .hs-monogram-bar.right { right: 18%; z-index: 3; filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)); }
+
+        @keyframes spin-disc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes marquee-flow { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-disc-spin { animation: spin-disc 5s linear infinite !important; }
+        .hisee-custom-disc { background: conic-gradient(var(--hisee-emerald) 0deg 90deg, var(--hisee-white) 90deg 180deg, var(--hisee-yellow) 180deg 270deg, var(--hisee-red) 270deg 360deg) !important; border: 2px solid rgba(255,255,255,0.2); }
+        .marquee-text-hisee { display: inline-block; animation: marquee-flow 12s linear infinite !important; white-space: nowrap; font-weight: 900; font-style: italic; color: #fff; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .snap-container { scroll-snap-type: y mandatory; height: 100vh; overflow-y: scroll; scroll-behavior: smooth; }
+        .snap-item { scroll-snap-align: start; height: 100vh; width: 100%; position: relative; }
+        
+        .pulse-emerald { animation: pulse-emerald 2s infinite; }
+        @keyframes pulse-emerald { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+    </style>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('✅ Service Worker Registered'))
+            .catch(err => console.log('❌ Service Worker Error:', err));
+        });
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "url": "https://esm.sh/url@^0.11.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "firebase/": "https://esm.sh/firebase@^12.7.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root" class="h-full w-full"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
